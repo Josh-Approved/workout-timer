@@ -95,7 +95,10 @@ function expectedTotal(c: ConfigDraw): number {
   if (c.initialCountdown > 0) total += c.initialCountdown;
   if (c.warmUp > 0) total += c.warmUp;
   total += ex * c.exercise;
-  if (c.rest > 0 && ex >= 1) total += (ex - 1) * c.rest;
+  if (c.rest > 0 && ex >= 1) {
+    const rests = c.recovery > 0 ? c.cycles * (c.sets - 1) : ex - 1;
+    total += rests * c.rest;
+  }
   if (c.recovery > 0 && c.cycles >= 1) total += (c.cycles - 1) * c.recovery;
   if (c.coolDown > 0) total += c.coolDown;
   return total;

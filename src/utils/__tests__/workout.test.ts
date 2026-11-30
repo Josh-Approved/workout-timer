@@ -58,14 +58,13 @@ describe('buildWorkoutSequence — phase ordering', () => {
         coolDown: 40,
       }),
     );
-    // initial, warm, [cycle1: ex,rest,ex,rest, recovery], [cycle2: ex,rest,ex], cool
+    // initial, warm, [cycle1: ex,rest,ex, recovery], [cycle2: ex,rest,ex], cool
     expect(phases(steps)).toEqual([
       'initial_countdown',
       'warm_up',
       'exercise',
       'rest',
       'exercise',
-      'rest',
       'recovery',
       'exercise',
       'rest',
@@ -91,13 +90,21 @@ describe('buildWorkoutSequence — the no-trailing-rest invariant', () => {
     expect(steps[steps.length - 1].phase).toBe('exercise');
   });
 
-  it('keeps the rest after the last set of a non-final cycle', () => {
-    // Two cycles: the rest after cycle 1's last set IS kept (it is not the
-    // final set of the final cycle); only cycle 2's last rest is dropped.
+  it('keeps the rest after the last set of a non-final cycle when recovery is 0', () => {
+    // Two cycles, no recovery: the rest after cycle 1's last set IS kept (it is
+    // not the final set of the final cycle); only cycle 2's last rest is dropped.
     const steps = buildWorkoutSequence(timer({ exercise: 20, rest: 10, sets: 2, cycles: 2, recovery: 0 }));
     // cycle1: ex,rest,ex,rest  cycle2: ex,rest,ex
     expect(phases(steps)).toEqual(['exercise', 'rest', 'exercise', 'rest', 'exercise', 'rest', 'exercise']);
     expect(steps.filter((s) => s.phase === 'rest')).toHaveLength(3);
+  });
+
+  it('drops the rest before recovery at the end of a non-final cycle', () => {
+    // When recovery > 0, the recovery replaces the rest after the cycle's last set.
+    const steps = buildWorkoutSequence(timer({ exercise: 20, rest: 10, sets: 2, cycles: 2, recovery: 30 }));
+    // cycle1: ex,rest,ex,recovery  cycle2: ex,rest,ex
+    expect(phases(steps)).toEqual(['exercise', 'rest', 'exercise', 'recovery', 'exercise', 'rest', 'exercise']);
+    expect(steps.filter((s) => s.phase === 'rest')).toHaveLength(2);
   });
 
   it('with rest = 0 there are no rest steps at all', () => {
@@ -168,10 +175,10 @@ describe('getTotalDuration — duration is the sum of the played sequence', () =
 
   it('counts recovery between cycles', () => {
     // 2 cycles, 2 sets, 20s work, 10s rest, 30s recovery, no framing:
-    //   work 4*20=80, rest 3*10=30 (one dropped at the very end), recovery 1*30=30
-    //   total = 140
+    //   work 4*20=80, rest 2*10=20 (recovery replaces the between-cycle rest), recovery 1*30=30
+    //   total = 130
     const total = getTotalDuration(timer({ exercise: 20, rest: 10, sets: 2, cycles: 2, recovery: 30 }));
-    expect(total).toBe(140);
+    expect(total).toBe(130);
   });
 
   it('equals the literal sum of every step duration (no hidden phases)', () => {
