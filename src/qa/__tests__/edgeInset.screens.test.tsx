@@ -31,6 +31,8 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 );
 jest.mock('@react-navigation/native', () => ({
   useFocusEffect: (cb: () => void) => require('react').useEffect(cb, [cb]),
+  // No navigator here, so a drill-down pane has no host gesture to manage.
+  NavigationContext: require('react').createContext(undefined),
 }));
 jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn() }));
 jest.mock('../../audio/AudioEngine', () => ({
@@ -86,6 +88,13 @@ jest.mock('react-native-gesture-handler', () => {
   return {
     GestureDetector: ({ children }: { children: React.ReactNode }) => <View>{children}</View>,
     GestureHandlerRootView: View,
+    // The drill-down pane builds a swipe-back pan; every builder call chains.
+    Gesture: {
+      Pan: () => {
+        const pan: unknown = new Proxy({}, { get: () => () => pan });
+        return pan;
+      },
+    },
   };
 });
 jest.mock('../../components/usePullRevealFooter', () => ({
