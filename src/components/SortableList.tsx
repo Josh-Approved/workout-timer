@@ -32,6 +32,12 @@ export type SortableListProps<T> = {
   contentContainerStyle?: StyleProp<ViewStyle>;
   ListHeaderComponent?: React.ReactElement | null;
   ListFooterComponent?: React.ReactElement | null;
+  /** Style for the list's own footer cell. A FlatList wraps the footer in a
+   *  cell only as tall as the footer, so a `marginTop: 'auto'` inside it has
+   *  nothing to push against; pass `{ flexGrow: 1, justifyContent: 'flex-end' }`
+   *  (with `flexGrow: 1` on contentContainerStyle) to pin the footer to the
+   *  bottom of a short list. */
+  ListFooterComponentStyle?: StyleProp<ViewStyle>;
   ListEmptyComponent?: React.ReactElement | null;
   moveUpLabel?: string;
   moveDownLabel?: string;
@@ -62,6 +68,7 @@ export function SortableList<T>({
   contentContainerStyle,
   ListHeaderComponent,
   ListFooterComponent,
+  ListFooterComponentStyle,
   ListEmptyComponent,
   moveUpLabel = 'Move up',
   moveDownLabel = 'Move down',
@@ -111,6 +118,7 @@ export function SortableList<T>({
       contentContainerStyle={contentContainerStyle}
       ListHeaderComponent={ListHeaderComponent ?? undefined}
       ListFooterComponent={ListFooterComponent ?? undefined}
+      ListFooterComponentStyle={ListFooterComponentStyle}
       ListEmptyComponent={ListEmptyComponent ?? undefined}
       onScroll={onScroll}
       alwaysBounceVertical={alwaysBounceVertical}

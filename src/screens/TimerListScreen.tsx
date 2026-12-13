@@ -149,6 +149,7 @@ export default function TimerListScreen({ navigation }: Props) {
         panGesture={listPanGesture}
         onScrollViewLayout={onScrollViewLayout}
         onContentSizeChange={onContentSizeChange}
+        ListFooterComponentStyle={s.footerFill}
         ListFooterComponent={
           <View style={s.footerHolder} onLayout={onFooterLayout}>
             <FundingFooter
@@ -285,8 +286,11 @@ function makeStyles(c: Colors) {
     // content now and the FAB floats just above it (offset by the measured
     // footer height), so no large bottom padding is needed.
     list: { ...boundedContent, padding: space.s5, paddingBottom: space.s5, flexGrow: 1 },
-    // Pushed to the bottom of the scroll when the list is short (via flexGrow
-    // above); flows naturally after the last card when the list is long.
+    // The list wraps ListFooterComponent in its OWN cell, so footerHolder's
+    // auto margin has nothing to push against on its own: this cell style lets
+    // the footer cell grow into the leftover height (via flexGrow above) and
+    // pins the footer to its end. A long list flows past it normally.
+    footerFill: { flexGrow: 1, justifyContent: 'flex-end' },
     footerHolder: { marginTop: 'auto' },
 
     card: {
