@@ -83,6 +83,9 @@
       "default",
       "<rootDir>/qa/defect-reporter.cjs"
     ],
+    "setupFiles": [
+      "react-native-gesture-handler/jestSetup"
+    ],
     "setupFilesAfterEnv": [
       "<rootDir>/qa/quarantine.setup.cjs"
     ],

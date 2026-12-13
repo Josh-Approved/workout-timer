@@ -12,11 +12,22 @@
  * content, directly under the screen's SafeAreaView — never inside a
  * ScrollView (it fills its nearest positioned ancestor). Because the pane is
  * ABSOLUTELY POSITIONED, the parent SafeAreaView's padding never reaches it, so
- * it must apply its own safe-area insets (useSafeAreaInsets) or its header
- * renders under the status bar / Dynamic Island. While a pane is
+ * it applies its own — through a native SafeAreaView, never the
+ * useSafeAreaInsets() numbers. The hook reports the WINDOW's insets, so inside
+ * a modal sheet (which already starts below the status bar) it pushed the
+ * pane header ~60pt down the sheet; the native view measures where the pane
+ * actually sits (full inset on a pushed screen, none inside a sheet). While a pane is
  * open, give the hub content `accessibilityElementsHidden` +
  * `importantForAccessibility="no-hide-descendants"` so screen readers stay
- * contained. Android hardware back closes the pane.
+ * contained.
+ *
+ * Going back is ALWAYS one step: the header chevron, Android back and the iOS
+ * swipe all close this pane and leave the host screen where it was. The swipe
+ * half lives in usePaneBackSwipe.ts, because the navigator doesn't know a pane
+ * is open and would otherwise pop the whole host screen. Panes can stack (a
+ * list pane opens an entry's editor); render the inner one AFTER the outer one,
+ * pass the outer one `covered` while the inner is open, and each back step closes
+ * only the top.
  *
  * Also exports SheetOption — the standard row for LONG or rich lists
  * (leading elements, detail lines, unbounded sets). Short single-select
@@ -32,12 +43,15 @@ import {
   BackHandler,
   useWindowDimensions,
   AccessibilityInfo,
+  Keyboard,
   findNodeHandle,
   StyleSheet,
 } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { GestureDetector } from 'react-native-gesture-handler';
 import { Check } from 'lucide-react-native';
 import { ScreenHeader } from './ScreenHeader';
+import { usePaneBackSwipe } from './usePaneBackSwipe';
 import {
   useTheme,
   fontFamily,
@@ -55,17 +69,16 @@ type Props = {
   onClose: () => void;
   /** Optional header action (a confirm button) rendered in the trailing slot. */
   right?: React.ReactNode;
+  /** True while another pane is open on top of this one. Screen readers then skip
+   *  this one entirely; two sibling "modal" views would each hide the other. */
+  covered?: boolean;
   children: React.ReactNode;
 };
 
-export function DrilldownSheet({ visible, title, onClose, right, children }: Props) {
+export function DrilldownSheet({ visible, title, onClose, right, covered = false, children }: Props) {
   const { c } = useTheme();
   const s = makeStyles(c);
   const { width } = useWindowDimensions();
-  // The pane is absolutely positioned, so the screen's SafeAreaView padding
-  // never reaches it — it pads itself. Bottom is left to the children's scroll
-  // padding, matching the screens' edges={['top','left','right']} convention.
-  const insets = useSafeAreaInsets();
   /** Stays mounted through the exit slide; 0 = in place, 1 = offscreen right. */
   const [rendered, setRendered] = useState(visible);
   const x = useRef(new Animated.Value(visible ? 0 : 1)).current;
@@ -76,6 +89,16 @@ export function DrilldownSheet({ visible, title, onClose, right, children }: Pro
     const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduceMotion);
     return () => sub.remove();
   }, []);
+
+  // The keyboard belongs to the surface that raised it. Opening a pane puts away
+  // one left up by the host (it would cover the pane), and closing puts away the
+  // pane's own. On opening this runs BEFORE the children mount, so a field with
+  // autoFocus still gets its keyboard.
+  const wasVisible = useRef(visible);
+  useEffect(() => {
+    if (wasVisible.current !== visible) Keyboard.dismiss();
+    wasVisible.current = visible;
+  }, [visible]);
 
   useEffect(() => {
     if (visible) {
@@ -103,7 +126,7 @@ export function DrilldownSheet({ visible, title, onClose, right, children }: Pro
   // present; a custom pane must do that by hand or VoiceOver/TalkBack focus
   // lands on an arbitrary mid-pane element (defect home-maintenance-20260719-1).
   // Focus the title once the slide-in settles.
-  const titleRef = useRef<Text>(null);
+  const titleRef = useRef<React.ComponentRef<typeof Text>>(null);
   useEffect(() => {
     if (!visible) return;
     const id = setTimeout(() => {
@@ -113,37 +136,49 @@ export function DrilldownSheet({ visible, title, onClose, right, children }: Pro
     return () => clearTimeout(id);
   }, [visible]);
 
+  const backSwipe = usePaneBackSwipe({ visible, width, x, onClose });
+
   // Hardware back closes the pane, not the screen (parity with the old
-  // Modal's onRequestClose).
+  // Modal's onRequestClose). Handlers run last-registered-first, which is what
+  // makes a stacked pane close before the one under it, so this subscribes once
+  // per opening and reads onClose through a ref: re-subscribing on every new
+  // onClose identity would let the outer pane jump the queue.
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   useEffect(() => {
     if (!visible) return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      onClose();
+      onCloseRef.current();
       return true;
     });
     return () => sub.remove();
-  }, [visible, onClose]);
+  }, [visible]);
 
   if (!rendered) return null;
 
   return (
-    <Animated.View
-      style={[
-        s.pane,
-        {
-          paddingTop: insets.top,
-          paddingLeft: insets.left,
-          paddingRight: insets.right,
-          transform: [
-            { translateX: x.interpolate({ inputRange: [0, 1], outputRange: [0, width] }) },
-          ],
-        },
-      ]}
-      accessibilityViewIsModal
-    >
-      <ScreenHeader title={title} onBack={onClose} right={right} titleRef={titleRef} />
-      {children}
-    </Animated.View>
+    <GestureDetector gesture={backSwipe}>
+      <Animated.View
+        style={[
+          s.pane,
+          {
+            transform: [
+              { translateX: x.interpolate({ inputRange: [0, 1], outputRange: [0, width] }) },
+            ],
+          },
+        ]}
+        accessibilityViewIsModal={!covered}
+        accessibilityElementsHidden={covered}
+        importantForAccessibility={covered ? 'no-hide-descendants' : 'auto'}
+      >
+        {/* Bottom is left to the children's scroll padding, matching the
+            screens' edges={['top','left','right']} convention. */}
+        <SafeAreaView style={s.paneInner} edges={['top', 'left', 'right']}>
+          <ScreenHeader title={title} onBack={onClose} right={right} titleRef={titleRef} />
+          {children}
+        </SafeAreaView>
+      </Animated.View>
+    </GestureDetector>
   );
 }
 
@@ -191,6 +226,7 @@ function makeStyles(c: Colors) {
       zIndex: 10,
       elevation: 10,
     },
+    paneInner: { flex: 1 },
     option: {
       ...boundedContent,
       flexDirection: 'row',
