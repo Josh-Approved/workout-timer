@@ -114,7 +114,7 @@
     {
       "id": "components/ReviewModal#common.notnow",
       "label": "common.notNow",
-      "where": "src/components/ReviewModal.tsx:162",
+      "where": "src/components/ReviewModal.tsx:226",
       "proof": {
         "kind": "none"
       },
@@ -123,7 +123,7 @@
     {
       "id": "components/ScreenHeader#common.back",
       "label": "common.back",
-      "where": "src/components/ScreenHeader.tsx:38",
+      "where": "src/components/ScreenHeader.tsx:52",
       "proof": {
         "kind": "none"
       },
@@ -142,7 +142,7 @@
     {
       "id": "components/SliderField#pressable-setediting",
       "label": "Pressable (dynamic label)",
-      "where": "src/components/SliderField.tsx:89",
+      "where": "src/components/SliderField.tsx:115",
       "proof": {
         "kind": "none"
       },
@@ -151,7 +151,7 @@
     {
       "id": "components/TipJarSheet#common.done",
       "label": "common.done",
-      "where": "src/components/TipJarSheet.tsx:132",
+      "where": "src/components/TipJarSheet.tsx:124",
       "proof": {
         "kind": "none"
       },
@@ -160,7 +160,7 @@
     {
       "id": "components/TipJarSheet#pressable-ontip",
       "label": "Pressable (dynamic label)",
-      "where": "src/components/TipJarSheet.tsx:166",
+      "where": "src/components/TipJarSheet.tsx:158",
       "proof": {
         "kind": "none"
       },
@@ -169,7 +169,7 @@
     {
       "id": "components/TipJarSheet#common.maybelater",
       "label": "common.maybeLater",
-      "where": "src/components/TipJarSheet.tsx:198",
+      "where": "src/components/TipJarSheet.tsx:190",
       "proof": {
         "kind": "none"
       },
@@ -207,7 +207,7 @@
     {
       "id": "screens/SettingsScreen#common.back",
       "label": "common.back",
-      "where": "src/screens/SettingsScreen.tsx:134",
+      "where": "src/screens/SettingsScreen.tsx:133",
       "proof": {
         "kind": "none"
       },
@@ -216,7 +216,7 @@
     {
       "id": "screens/SettingsScreen#settings.reseta11y",
       "label": "settings.resetA11y",
-      "where": "src/screens/SettingsScreen.tsx:145",
+      "where": "src/screens/SettingsScreen.tsx:144",
       "proof": {
         "kind": "none"
       },
@@ -225,7 +225,7 @@
     {
       "id": "screens/SettingsScreen#settings.voicecues",
       "label": "settings.voiceCues",
-      "where": "src/screens/SettingsScreen.tsx:181",
+      "where": "src/screens/SettingsScreen.tsx:180",
       "proof": {
         "kind": "none"
       },
@@ -234,7 +234,7 @@
     {
       "id": "screens/TimerEditorScreen#common.back",
       "label": "common.back",
-      "where": "src/screens/TimerEditorScreen.tsx:115",
+      "where": "src/screens/TimerEditorScreen.tsx:231",
       "proof": {
         "kind": "none"
       },
@@ -243,7 +243,7 @@
     {
       "id": "screens/TimerEditorScreen#editor.savetimer",
       "label": "editor.saveTimer",
-      "where": "src/screens/TimerEditorScreen.tsx:128",
+      "where": "src/screens/TimerEditorScreen.tsx:244",
       "proof": {
         "kind": "none"
       },
@@ -252,7 +252,7 @@
     {
       "id": "screens/TimerEditorScreen#editor.deletetimer",
       "label": "editor.deleteTimer",
-      "where": "src/screens/TimerEditorScreen.tsx:272",
+      "where": "src/screens/TimerEditorScreen.tsx:474",
       "proof": {
         "kind": "none"
       },
@@ -261,7 +261,7 @@
     {
       "id": "screens/TimerListScreen#settings.title",
       "label": "settings.title",
-      "where": "src/screens/TimerListScreen.tsx:72",
+      "where": "src/screens/TimerListScreen.tsx:111",
       "proof": {
         "kind": "none"
       },
@@ -270,7 +270,7 @@
     {
       "id": "screens/TimerListScreen#pressable-drag",
       "label": "Pressable (dynamic label)",
-      "where": "src/screens/TimerListScreen.tsx:115",
+      "where": "src/screens/TimerListScreen.tsx:173",
       "proof": {
         "kind": "none"
       },
@@ -279,7 +279,7 @@
     {
       "id": "screens/TimerListScreen#timerlist.edittimer",
       "label": "timerList.editTimer",
-      "where": "src/screens/TimerListScreen.tsx:124",
+      "where": "src/screens/TimerListScreen.tsx:182",
       "proof": {
         "kind": "none"
       },
@@ -288,7 +288,7 @@
     {
       "id": "screens/TimerListScreen#timerlist.starttimer",
       "label": "timerList.startTimer",
-      "where": "src/screens/TimerListScreen.tsx:149",
+      "where": "src/screens/TimerListScreen.tsx:215",
       "proof": {
         "kind": "none"
       },
@@ -297,7 +297,7 @@
     {
       "id": "screens/TimerListScreen#timerlist.createnew",
       "label": "timerList.createNew",
-      "where": "src/screens/TimerListScreen.tsx:162",
+      "where": "src/screens/TimerListScreen.tsx:228",
       "proof": {
         "kind": "none"
       },
@@ -306,7 +306,7 @@
     {
       "id": "components/AboutSection#about.support",
       "label": "about.support",
-      "where": "src/components/AboutSection.tsx:64",
+      "where": "src/components/AboutSection.tsx:65",
       "proof": {
         "kind": "none"
       },
@@ -315,7 +315,7 @@
     {
       "id": "components/AboutSection#about.feedback",
       "label": "about.feedback",
-      "where": "src/components/AboutSection.tsx:75",
+      "where": "src/components/AboutSection.tsx:76",
       "proof": {
         "kind": "none"
       },
@@ -324,7 +324,7 @@
     {
       "id": "components/AboutSection#about.review",
       "label": "about.review",
-      "where": "src/components/AboutSection.tsx:86",
+      "where": "src/components/AboutSection.tsx:87",
       "proof": {
         "kind": "none"
       },
@@ -333,7 +333,7 @@
     {
       "id": "components/AboutSection#about.privacy",
       "label": "about.privacy",
-      "where": "src/components/AboutSection.tsx:97",
+      "where": "src/components/AboutSection.tsx:98",
       "proof": {
         "kind": "none"
       },
@@ -342,7 +342,7 @@
     {
       "id": "components/AboutSection#about.source",
       "label": "about.source",
-      "where": "src/components/AboutSection.tsx:108",
+      "where": "src/components/AboutSection.tsx:109",
       "proof": {
         "kind": "none"
       },
@@ -351,7 +351,7 @@
     {
       "id": "components/AboutSection#about.acknowledgements",
       "label": "about.acknowledgements",
-      "where": "src/components/AboutSection.tsx:119",
+      "where": "src/components/AboutSection.tsx:120",
       "proof": {
         "kind": "none"
       },
@@ -360,7 +360,7 @@
     {
       "id": "components/AboutSection#settings.learnmorea11y",
       "label": "settings.learnMoreA11y",
-      "where": "src/components/AboutSection.tsx:147",
+      "where": "src/components/AboutSection.tsx:151",
       "proof": {
         "kind": "none"
       },
@@ -369,7 +369,7 @@
     {
       "id": "components/Dialogs#common.closemenu",
       "label": "common.closeMenu",
-      "where": "src/components/Dialogs.tsx:110",
+      "where": "src/components/Dialogs.tsx:81",
       "proof": {
         "kind": "none"
       },
@@ -378,7 +378,7 @@
     {
       "id": "components/Dialogs#pressable-e.stoppropagation",
       "label": "Pressable (dynamic label)",
-      "where": "src/components/Dialogs.tsx:116",
+      "where": "src/components/Dialogs.tsx:87",
       "proof": {
         "kind": "none"
       },
@@ -387,7 +387,7 @@
     {
       "id": "components/Dialogs#pressable-choose",
       "label": "Pressable (dynamic label)",
-      "where": "src/components/Dialogs.tsx:123",
+      "where": "src/components/Dialogs.tsx:94",
       "proof": {
         "kind": "none"
       },
@@ -396,7 +396,7 @@
     {
       "id": "components/Dialogs#common.cancel",
       "label": "common.cancel",
-      "where": "src/components/Dialogs.tsx:135",
+      "where": "src/components/Dialogs.tsx:106",
       "proof": {
         "kind": "none"
       },
@@ -405,7 +405,7 @@
     {
       "id": "components/Dialogs#common.cancel-2",
       "label": "common.cancel",
-      "where": "src/components/Dialogs.tsx:212",
+      "where": "src/components/Dialogs.tsx:189",
       "proof": {
         "kind": "none"
       },
@@ -414,7 +414,7 @@
     {
       "id": "components/Dialogs#pressable-e.stoppropagation-2",
       "label": "Pressable (dynamic label)",
-      "where": "src/components/Dialogs.tsx:218",
+      "where": "src/components/Dialogs.tsx:169",
       "proof": {
         "kind": "none"
       },
@@ -423,7 +423,7 @@
     {
       "id": "components/Dialogs#textinput-submit",
       "label": "TextInput (dynamic label)",
-      "where": "src/components/Dialogs.tsx:223",
+      "where": "src/components/Dialogs.tsx:174",
       "proof": {
         "kind": "none"
       },
@@ -432,7 +432,7 @@
     {
       "id": "components/Dialogs#common.cancel-3",
       "label": "common.cancel",
-      "where": "src/components/Dialogs.tsx:238",
+      "where": "src/components/Dialogs.tsx:258",
       "proof": {
         "kind": "none"
       },
@@ -441,43 +441,25 @@
     {
       "id": "components/Dialogs#pressable-submit",
       "label": "Pressable (dynamic label)",
-      "where": "src/components/Dialogs.tsx:246",
+      "where": "src/components/Dialogs.tsx:197",
       "proof": {
         "kind": "none"
       },
       "note": "Pressable · onPress · dynamic/child-text label"
-    },
-    {
-      "id": "components/Dialogs#common.cancel-4",
-      "label": "common.cancel",
-      "where": "src/components/Dialogs.tsx:311",
-      "proof": {
-        "kind": "none"
-      },
-      "note": "Pressable · onPress"
     },
     {
       "id": "components/Dialogs#pressable-e.stoppropagation-3",
       "label": "Pressable (dynamic label)",
-      "where": "src/components/Dialogs.tsx:317",
+      "where": "src/components/Dialogs.tsx:252",
       "proof": {
         "kind": "none"
       },
       "note": "Pressable · onPress · dynamic/child-text label"
     },
     {
-      "id": "components/Dialogs#common.cancel-5",
-      "label": "common.cancel",
-      "where": "src/components/Dialogs.tsx:323",
-      "proof": {
-        "kind": "none"
-      },
-      "note": "Pressable · onPress"
-    },
-    {
       "id": "components/Dialogs#pressable-confirm",
       "label": "Pressable (dynamic label)",
-      "where": "src/components/Dialogs.tsx:331",
+      "where": "src/components/Dialogs.tsx:266",
       "proof": {
         "kind": "none"
       },
@@ -486,7 +468,7 @@
     {
       "id": "components/DrilldownRow#pressable-onpress",
       "label": "Pressable (dynamic label)",
-      "where": "src/components/DrilldownRow.tsx:35",
+      "where": "src/components/DrilldownRow.tsx:42",
       "proof": {
         "kind": "none"
       },
@@ -495,7 +477,7 @@
     {
       "id": "components/DrilldownSheet#pressable-onpress",
       "label": "Pressable (dynamic label)",
-      "where": "src/components/DrilldownSheet.tsx:164",
+      "where": "src/components/DrilldownSheet.tsx:199",
       "proof": {
         "kind": "none"
       },
@@ -504,7 +486,7 @@
     {
       "id": "components/WorkoutControls#workout.backtotimers",
       "label": "workout.backToTimers",
-      "where": "src/components/WorkoutControls.tsx:53",
+      "where": "src/components/WorkoutControls.tsx:69",
       "proof": {
         "kind": "none"
       },
@@ -513,7 +495,7 @@
     {
       "id": "components/WorkoutControls#pressable-onback",
       "label": "Pressable (dynamic label)",
-      "where": "src/components/WorkoutControls.tsx:67",
+      "where": "src/components/WorkoutControls.tsx:84",
       "proof": {
         "kind": "none"
       },
@@ -522,7 +504,7 @@
     {
       "id": "components/WorkoutControls#workout.stopworkout",
       "label": "workout.stopWorkout",
-      "where": "src/components/WorkoutControls.tsx:76",
+      "where": "src/components/WorkoutControls.tsx:96",
       "proof": {
         "kind": "none"
       },
@@ -531,7 +513,7 @@
     {
       "id": "components/WorkoutControls#pressable-ontogglepause",
       "label": "Pressable (dynamic label)",
-      "where": "src/components/WorkoutControls.tsx:85",
+      "where": "src/components/WorkoutControls.tsx:105",
       "proof": {
         "kind": "none"
       },
@@ -540,7 +522,7 @@
     {
       "id": "components/WorkoutControls#workout.skip",
       "label": "workout.skip",
-      "where": "src/components/WorkoutControls.tsx:97",
+      "where": "src/components/WorkoutControls.tsx:133",
       "proof": {
         "kind": "none"
       },
@@ -549,7 +531,7 @@
     {
       "id": "screens/SettingsScreen#pressable-updatecountdownduration",
       "label": "Pressable (dynamic label)",
-      "where": "src/screens/SettingsScreen.tsx:227",
+      "where": "src/screens/SettingsScreen.tsx:226",
       "proof": {
         "kind": "none"
       },
@@ -558,7 +540,7 @@
     {
       "id": "screens/SettingsScreen#pressable-updatecountdownduration-2",
       "label": "Pressable (dynamic label)",
-      "where": "src/screens/SettingsScreen.tsx:238",
+      "where": "src/screens/SettingsScreen.tsx:237",
       "proof": {
         "kind": "none"
       },
@@ -567,7 +549,7 @@
     {
       "id": "screens/useWorkoutPlayback#alert-common.ok",
       "label": "common.ok",
-      "where": "src/screens/useWorkoutPlayback.ts:79",
+      "where": "src/screens/useWorkoutPlayback.ts:126",
       "proof": {
         "kind": "none"
       },
@@ -603,7 +585,7 @@
     {
       "id": "components/ReviewModal#about.review",
       "label": "about.review",
-      "where": "src/components/ReviewModal.tsx:150",
+      "where": "src/components/ReviewModal.tsx:214",
       "proof": {
         "kind": "none"
       },
@@ -631,6 +613,222 @@
       "id": "components/ValueEditorModal#pressable-valueeditormodal-1",
       "label": "Pressable (dynamic label)",
       "where": "src/components/ValueEditorModal.tsx:110",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress · dynamic/child-text label"
+    },
+    {
+      "id": "components/ClassBar#classmode.sendfeedback",
+      "label": "classMode.sendFeedback",
+      "where": "src/components/ClassBar.tsx:49",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress"
+    },
+    {
+      "id": "components/ClassBar#classmode.showcode",
+      "label": "classMode.showCode",
+      "where": "src/components/ClassBar.tsx:58",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress"
+    },
+    {
+      "id": "components/ClassBetaSheet#common.gotit",
+      "label": "common.gotIt",
+      "where": "src/components/ClassBetaSheet.tsx:33",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress"
+    },
+    {
+      "id": "components/ClassCodeSheet#classmode.done",
+      "label": "classMode.done",
+      "where": "src/components/ClassCodeSheet.tsx:128",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress"
+    },
+    {
+      "id": "components/Dialogs#dialog-scrim",
+      "label": "dialog-scrim",
+      "where": "src/components/Dialogs.tsx:168",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress"
+    },
+    {
+      "id": "components/Dialogs#dialog-scrim-2",
+      "label": "dialog-scrim",
+      "where": "src/components/Dialogs.tsx:251",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress"
+    },
+    {
+      "id": "components/RoundCounter#pressable-oncount",
+      "label": "Pressable (dynamic label)",
+      "where": "src/components/RoundCounter.tsx:58",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress · dynamic/child-text label"
+    },
+    {
+      "id": "components/RoundCounter#workout.undoround",
+      "label": "workout.undoRound",
+      "where": "src/components/RoundCounter.tsx:71",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress"
+    },
+    {
+      "id": "components/ScreenHeader#common.done",
+      "label": "common.done",
+      "where": "src/components/ScreenHeader.tsx:88",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress"
+    },
+    {
+      "id": "components/SequenceIntervalsEditor#editor.editinterval",
+      "label": "editor.editInterval",
+      "where": "src/components/SequenceIntervalsEditor.tsx:53",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress"
+    },
+    {
+      "id": "components/SequenceIntervalsEditor#editor.addinterval",
+      "label": "editor.addInterval",
+      "where": "src/components/SequenceIntervalsEditor.tsx:81",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress"
+    },
+    {
+      "id": "components/SequenceIntervalsEditor#editor.moveintervalup",
+      "label": "editor.moveIntervalUp",
+      "where": "src/components/SequenceIntervalsEditor.tsx:171",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress"
+    },
+    {
+      "id": "components/SequenceIntervalsEditor#editor.moveintervaldown",
+      "label": "editor.moveIntervalDown",
+      "where": "src/components/SequenceIntervalsEditor.tsx:181",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress"
+    },
+    {
+      "id": "components/SequenceIntervalsEditor#editor.removeinterval",
+      "label": "editor.removeInterval",
+      "where": "src/components/SequenceIntervalsEditor.tsx:192",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress"
+    },
+    {
+      "id": "components/WorkoutComplete#workout.restartworkout",
+      "label": "workout.restartWorkout",
+      "where": "src/components/WorkoutComplete.tsx:55",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress"
+    },
+    {
+      "id": "components/WorkoutControls#workout.finish",
+      "label": "workout.finish",
+      "where": "src/components/WorkoutControls.tsx:120",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress"
+    },
+    {
+      "id": "screens/ClassJoinScreen#pressable-requestpermission",
+      "label": "Pressable (dynamic label)",
+      "where": "src/screens/ClassJoinScreen.tsx:123",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress · dynamic/child-text label"
+    },
+    {
+      "id": "screens/ClassScreen#classmode.joincta",
+      "label": "classMode.joinCta",
+      "where": "src/screens/ClassScreen.tsx:81",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress"
+    },
+    {
+      "id": "screens/ClassScreen#pressable-setpicked",
+      "label": "Pressable (dynamic label)",
+      "where": "src/screens/ClassScreen.tsx:106",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress · dynamic/child-text label"
+    },
+    {
+      "id": "screens/ClassScreen#classmode.startclass",
+      "label": "classMode.startClass",
+      "where": "src/screens/ClassScreen.tsx:141",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress"
+    },
+    {
+      "id": "screens/ClassScreen#classmode.sendfeedback",
+      "label": "classMode.sendFeedback",
+      "where": "src/screens/ClassScreen.tsx:155",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress"
+    },
+    {
+      "id": "screens/TimerEditorScreen#editor.duplicatetimer",
+      "label": "editor.duplicateTimer",
+      "where": "src/screens/TimerEditorScreen.tsx:465",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress"
+    },
+    {
+      "id": "screens/TimerListScreen#classmode.entry",
+      "label": "classMode.entry",
+      "where": "src/screens/TimerListScreen.tsx:101",
+      "proof": {
+        "kind": "none"
+      },
+      "note": "Pressable · onPress"
+    },
+    {
+      "id": "screens/TimerListScreen#pressable-setrejoinable",
+      "label": "Pressable (dynamic label)",
+      "where": "src/screens/TimerListScreen.tsx:123",
       "proof": {
         "kind": "none"
       },
