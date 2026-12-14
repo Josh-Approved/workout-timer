@@ -57,6 +57,11 @@ jest.mock('react-native-gesture-handler', () => {
 
 // Reanimated's worklet runtime has no jest host; its official mock stands in.
 jest.mock('react-native-worklets', () => require('react-native-worklets/src/mock'));
+// Reanimated 4.7's mock loads its native initializer, which hands the jest
+// stand-in module a CSS event handler it refuses (it throws on import).
+jest.mock('react-native-reanimated/src/initializers', () => ({
+  initializeReanimatedModule: () => {},
+}));
 jest.mock('react-native-reanimated', () => ({
   ...require('react-native-reanimated/mock'),
   // Motion ON, so the pull-to-reveal gesture is wired exactly as it ships.

@@ -21,6 +21,7 @@
 
 import React from 'react';
 import { render, screen } from '@testing-library/react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 const METRICS = {
@@ -31,6 +32,11 @@ const METRICS = {
 // Reanimated's worklet runtime has no jest host; its official mock stands in
 // (same preamble as TimerListScreen.scroll.regression.test.tsx).
 jest.mock('react-native-worklets', () => require('react-native-worklets/src/mock'));
+// Reanimated 4.7's mock loads its native initializer, which hands the jest
+// stand-in module a CSS event handler it refuses (it throws on import).
+jest.mock('react-native-reanimated/src/initializers', () => ({
+  initializeReanimatedModule: () => {},
+}));
 jest.mock('react-native-reanimated', () => ({
   ...require('react-native-reanimated/mock'),
   useReducedMotion: () => false,
@@ -97,12 +103,14 @@ describe('TimerListScreen footer', () => {
   it('keeps the support footer at the bottom when only one timer is listed', async () => {
     const navigation = { navigate: jest.fn() };
     await render(
-      <SafeAreaProvider initialMetrics={METRICS}>
-        <TimerListScreen
-          navigation={navigation as any}
-          route={{ key: 'TimerList', name: 'TimerList' } as any}
-        />
-      </SafeAreaProvider>
+      <GestureHandlerRootView>
+        <SafeAreaProvider initialMetrics={METRICS}>
+          <TimerListScreen
+            navigation={navigation as any}
+            route={{ key: 'TimerList', name: 'TimerList' } as any}
+          />
+        </SafeAreaProvider>
+      </GestureHandlerRootView>
     );
     await screen.findByText('Standard Tabata');
 

@@ -48,9 +48,9 @@ export default function ValueEditorModal({
   const s = makeStyles(c);
   const reduceMotion = useReducedMotion();
 
-  const minRef = useRef<TextInput>(null);
-  const secRef = useRef<TextInput>(null);
-  const countRef = useRef<TextInput>(null);
+  const minRef = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const secRef = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const countRef = useRef<React.ComponentRef<typeof TextInput>>(null);
 
   const [minStr, setMinStr] = useState('');
   const [secStr, setSecStr] = useState('');

@@ -6,13 +6,23 @@
 import React, { useCallback } from 'react';
 import type { LayoutChangeEvent, StyleProp, ViewStyle } from 'react-native';
 import { useAnimatedScrollHandler } from 'react-native-reanimated';
-import type { PanGesture } from 'react-native-gesture-handler';
+import { Gesture } from 'react-native-gesture-handler';
 import ReorderableList, {
   reorderItems,
   useReorderableDrag,
 } from 'react-native-reorderable-list';
 
 type ScrollHandler = ReturnType<typeof useAnimatedScrollHandler>;
+
+// Typed from the builder itself: gesture-handler 3 gave the `PanGesture` name
+// to its new hook API, and the builder's pan is what this list takes.
+type PanGesture = ReturnType<typeof Gesture.Pan>;
+
+// react-native-reorderable-list 0.18 still declares `panGesture` with the
+// `PanGesture` name, which under gesture-handler 3 is the hook API's type. At
+// runtime the list builds on the pan it is given (`panGesture || Gesture.Pan()`),
+// so this bridges the library's stale declaration and nothing else.
+type ListPanGesture = React.ComponentProps<typeof ReorderableList>['panGesture'];
 
 export type SortableRenderItemInfo<T> = {
   item: T;
@@ -125,7 +135,7 @@ export function SortableList<T>({
       overScrollMode={alwaysBounceVertical ? 'never' : 'auto'}
       onLayout={onScrollViewLayout}
       onContentSizeChange={onContentSizeChange}
-      panGesture={panGesture}
+      panGesture={panGesture as unknown as ListPanGesture}
     />
   );
 }

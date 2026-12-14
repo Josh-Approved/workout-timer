@@ -39,7 +39,7 @@ const navigationRef = createNavigationContainerRef<RootStackParamList>();
 // One workout at a time: a code opened mid-workout (say, scanned again with
 // the system camera while already in that class) is ignored rather than
 // stacking a second workout on top of the first.
-function openClassLink(url: string | null) {
+function openClassLink(url: string | null | undefined) {
   if (!url || !url.startsWith('fwt://class?')) return;
   if (!navigationRef.isReady()) {
     setTimeout(() => openClassLink(url), 300);
