@@ -211,6 +211,7 @@ function makeStyles(c: Colors) {
     field: { alignItems: 'center' },
     input: {
       ...ty.md,
+      lineHeight: undefined, // the font's own leading; a set one sinks the text
       fontFamily: fontFamily.monoMedium,
       color: c.fg,
       textAlign: 'center',
