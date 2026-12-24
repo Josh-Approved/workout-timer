@@ -18,20 +18,24 @@ Or run it locally, see below.
 
 ## Run it locally
 
-You'll need [Node.js](https://nodejs.org/) and the Expo Go app on your phone, or an iOS simulator / Android emulator.
+You'll need [Node.js](https://nodejs.org/), plus Xcode for iOS or Android Studio for Android. Expo Go can't run it, because the app has its own native code.
 
 ```bash
 git clone https://github.com/Josh-Approved/workout-timer.git
 cd workout-timer
 npm install
-npm start
+npm run ios      # or: npm run android
 ```
-
-Then scan the QR code with Expo Go (or press `i` for iOS simulator, `a` for Android emulator).
 
 ## Privacy
 
-Your data stays with you. We don't collect any of it: no accounts, no tracking, no analytics. The app only goes online for things that work for you: the check for app updates, and, in class mode (beta), the instructor's pause and skip passing between the class's phones, end-to-end encrypted through free public relays we don't run and can't read. Details in [PRIVACY.md](PRIVACY.md).
+Your timers are saved on your phone, and the app never sends them to us. On Android they can also be in your phone's own backup. No accounts, no ads, and we don't track what you do.
+
+In class mode (beta), the workout travels inside the class code, and the instructor's pauses and skips pass between the phones, end-to-end encrypted, through free public relays we don't run and can't read.
+
+One thing to know: **version 1.2.2 and earlier check for updates each time they start.** That goes to Expo, which makes the update tool, with a random ID for your copy of the app and, if the last start failed, part of the error message. Later versions don't contact Expo.
+
+[PRIVACY.md](PRIVACY.md) has the rest, including the other companies involved.
 
 ## License
 
