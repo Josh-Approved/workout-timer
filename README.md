@@ -18,16 +18,14 @@ Or run it locally, see below.
 
 ## Run it locally
 
-You'll need [Node.js](https://nodejs.org/) and the Expo Go app on your phone, or an iOS simulator / Android emulator.
+You'll need [Node.js](https://nodejs.org/), plus Xcode for iOS or Android Studio for Android. Expo Go can't run it, because the app has its own native code.
 
 ```bash
 git clone https://github.com/Josh-Approved/workout-timer.git
 cd workout-timer
 npm install
-npm start
+npm run ios      # or: npm run android
 ```
-
-Then scan the QR code with Expo Go (or press `i` for iOS simulator, `a` for Android emulator).
 
 ## Privacy
 

@@ -25,6 +25,7 @@ While a workout runs, the Lock Screen timer on iPhone, or the notification on An
 ## Where else what you save can go
 
 - **In your own Android backup, if you have it on.** Android includes this app's data, your timers too, in the device backup it makes for you. That backup is yours. It runs on your account, which you control. We don't operate it and can't see it.
+- **Not in an iPhone backup.** iCloud and computer backups leave your timers out, so don't count on them being there on a new or restored iPhone.
 - **Not in a file.** The app has no export, so it never makes a file of your timers for you to send anywhere.
 - **Links you tap.** Links open in your browser. The ones in More from Josh Approved go to joshapproved.com, which passes you on to the App Store or Google Play. The app records nothing about the tap.
 
