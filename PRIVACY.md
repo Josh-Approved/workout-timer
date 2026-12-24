@@ -2,7 +2,7 @@
 
 Your data stays with you. Free Workout Timer doesn't collect anything about how you use it.
 
-- Your timers are saved on your phone and never sent to us.
+- Your timers are saved on your phone and never sent to us. They are included in your phone's own iCloud or Android backup if you have it on. That backup runs on your account; we don't operate it and can't see it.
 - No accounts, no sign-in, no analytics, no tracking, no ads.
 - The app only goes online for things that work for you, never for us. Today that is two things:
   - **App updates.** An automatic check for app updates. It carries no information about you.

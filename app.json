@@ -11,6 +11,7 @@
       "bundleIdentifier": "com.joshapproved.freeworkouttimer",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
+        "RCTAsyncStorageExcludeFromBackup": false,
         "LiveTimerURLScheme": "fwt",
         "CFBundleDisplayName": "Workout Timer",
         "CFBundleName": "Workout Timer",
