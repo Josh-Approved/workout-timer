@@ -2,7 +2,7 @@
   "expo": {
     "name": "Workout Timer",
     "slug": "Free-Workout-Timer",
-    "version": "1.2.3",
+    "version": "1.2.4",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -50,7 +50,6 @@
       "policy": "appVersion"
     },
     "updates": {
-      "enabled": false,
       "url": "https://u.expo.dev/b7035cd5-9963-4268-b22f-2c77ef1045e3"
     },
     "plugins": [
