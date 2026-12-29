@@ -33,6 +33,7 @@ import {
   StyleSheet,
   AccessibilityInfo,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Languages, Check, X, ChevronRight } from 'lucide-react-native';
 import { t } from '../i18n';
 import {
@@ -75,6 +76,8 @@ export function LanguageSetting({ icon = true }: { icon?: boolean }) {
   const { pref, setPref } = useLocalePreference();
   const [open, setOpen] = useState(false);
   const reduceMotion = useReducedMotion();
+  // Clears Android's three-button bar, which is taller than the usual padding.
+  const sheetBottom = Math.max(space.s7, useSafeAreaInsets().bottom + space.s4);
 
   const options: { key: LocalePref; label: string; sub?: string }[] = [
     { key: 'system', label: t('settings.languageSystem'), sub: t('settings.languageSystemHint') },
@@ -99,8 +102,8 @@ export function LanguageSetting({ icon = true }: { icon?: boolean }) {
         accessibilityLabel={`${t('settings.language')}, ${currentLabel}`}
       >
         {icon ? <Languages size={20} color={c.fgMuted} strokeWidth={1.5} /> : null}
-        <Text style={s.triggerLabel}>{t('settings.language')}</Text>
-        <Text style={s.triggerValue}>{currentLabel}</Text>
+        <Text style={s.triggerLabel} maxFontSizeMultiplier={2}>{t('settings.language')}</Text>
+        <Text style={s.triggerValue} maxFontSizeMultiplier={2}>{currentLabel}</Text>
         <ChevronRight size={18} color={c.fgMuted} strokeWidth={1.5} />
       </Pressable>
 
@@ -110,8 +113,15 @@ export function LanguageSetting({ icon = true }: { icon?: boolean }) {
         animationType={reduceMotion ? 'none' : 'slide'}
         onRequestClose={() => setOpen(false)}
       >
-        <Pressable style={s.scrim} onPress={() => setOpen(false)} accessibilityLabel={t('common.cancel')}>
-          <Pressable style={s.sheet} onPress={() => {}} accessibilityViewIsModal>
+        {/* Neither is a control: an accessible wrapper hides what is in it
+            from VoiceOver. The X and the back gesture close. */}
+        <Pressable style={s.scrim} onPress={() => setOpen(false)} accessible={false} testID="sheet-scrim">
+          <Pressable
+            style={[s.sheet, { paddingBottom: sheetBottom }]}
+            onPress={() => {}}
+            accessible={false}
+            accessibilityViewIsModal
+          >
             <View style={s.header}>
               <Text style={s.title}>{t('settings.language')}</Text>
               <Pressable

@@ -15,7 +15,15 @@
         "LiveTimerURLScheme": "fwt",
         "CFBundleDisplayName": "Workout Timer",
         "CFBundleName": "Workout Timer",
-        "CFBundleLocalizations": ["en", "es", "de", "fr", "it", "pt-BR", "ja"]
+        "CFBundleLocalizations": [
+          "en",
+          "es",
+          "de",
+          "fr",
+          "it",
+          "pt-BR",
+          "ja"
+        ]
       }
     },
     "scheme": "fwt",
@@ -84,7 +92,8 @@
         }
       ],
       "expo-status-bar",
-      "./plugins/withAndroidLocaleConfig"
+      "./plugins/withAndroidLocaleConfig",
+      "./plugins/withFreshLaunchLink"
     ]
   }
 }
