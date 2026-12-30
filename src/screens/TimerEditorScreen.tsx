@@ -563,6 +563,7 @@ function makeStyles(c: Colors) {
     },
     nameInput: {
       ...ty.base,
+      lineHeight: undefined, // the font's own leading; a set one sinks the text
       color: c.fg,
       fontFamily: fontFamily.sans,
       paddingHorizontal: space.s5,

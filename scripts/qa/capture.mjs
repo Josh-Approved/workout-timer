@@ -113,6 +113,15 @@ const tag = cell || storeKey;                            // debug-output namespa
 
 // ---------- shell helper ----------
 
+/** Refresh the CocoaPods trunk index if it is older than 12h. Best-effort. */
+function refreshPodIndex() {
+  const stamp = path.join(os.homedir(), '.ja-pod-index-refreshed');
+  try { if (Date.now() - fs.statSync(stamp).mtimeMs < 12 * 3600 * 1000) return; } catch {}
+  const r = spawnSync('pod', ['repo', 'update', 'trunk'], { encoding: 'utf8', stdio: 'pipe', env: { ...process.env, LANG: 'en_US.UTF-8', LC_ALL: 'en_US.UTF-8' } });
+  if (r.status === 0) { try { fs.writeFileSync(stamp, new Date().toISOString() + '\n'); } catch {} console.log('› pod index — trunk refreshed'); }
+  else console.log('› pod index — refresh failed (continuing): ' + String(r.stderr || r.error || '').trim().split('\n').pop());
+}
+
 function run(label, cmd, argv, opts = {}) {
   const pretty = `${cmd} ${argv.join(' ')}`;
   console.log(`\n› ${label}\n  $ ${pretty}`);
@@ -167,26 +176,47 @@ async function buildArtifact() {
 
   // EAS_LOCAL_BUILD_WORKINGDIR avoids the /tmp symlink Metro-entry bug (factory
   // stack/eas-build.md § Gotchas). QA_MODE bakes deterministic fixtures in.
-  // Clear the workingdir first: eas-build-local-plugin aborts with "Workingdir
-  // is not empty" if a prior interrupted build left scratch behind (hard-won —
-  // it silently kills a capture run). Done in-process (not a shell `rm`) so it
-  // can't be gated and is always cleaned.
-  const workingdir = path.join(os.homedir(), '.eas-build', path.basename(appDir));
-  if (!dry) { try { fs.rmSync(workingdir, { recursive: true, force: true }); } catch {} }
+  // One workingdir per platform, so an iOS and an Android build of the same app
+  // never delete each other's scratch mid-build.
+  const workingdir = path.join(os.homedir(), '.eas-build', `${path.basename(appDir)}-${platform}`);
   // Load governor (Uplevel 3 / T5): the local EAS build is the heavy step. On the
   // 8 GB mini it must run one-at-a-time, so it holds the machine-wide heavy lock
   // (a no-op on a full-size machine; re-entrant, so matrix.mjs → capture doesn't
   // double-lock). The Gradle heap is profile-driven — 2048m on the low-RAM mini,
   // 4096m (the old hardcoded -Xmx4g) on a full machine.
+  // Stale CocoaPods index (2026-11-29, Expo SDK 58): a pod whose new version
+  // the local CDN index has not seen fails `pod install` with "None of your spec
+  // sources contain a spec satisfying the dependency" (expo-iap 5.8.3 → openiap
+  // 3.6.1). Refresh the trunk index before an iOS build, at most every 12h.
+  // Best-effort — never fails the build.
+  if (platform === 'ios' && !dry) refreshPodIndex();
   await withHeavyLock(`capture:${path.basename(appDir)}:${platform}`, () => {
-    run(`build — eas build --local (${platform}, QA_MODE)`, 'eas', [
-      'build', '--platform', platform, '--profile', 'preview', '--local',
-      '--non-interactive', '--output', outPath,
-    ], { env: {
-      EXPO_PUBLIC_QA_MODE: '1',
-      EAS_LOCAL_BUILD_WORKINGDIR: workingdir,
-      GRADLE_OPTS: `-Xmx${concurrency().gradleJvmMaxMB}m -XX:MaxMetaspaceSize=1g`,
-    } });
+    // Clear the workingdir first: eas-build-local-plugin aborts with "Workingdir
+    // is not empty" if a prior interrupted build left scratch behind (hard-won —
+    // it silently kills a capture run). Done inside the heavy lock, so a queued
+    // build cannot delete one that is running, and in-process (not a shell `rm`)
+    // so it can't be gated and is always cleaned.
+    if (!dry) { try { fs.rmSync(workingdir, { recursive: true, force: true }); } catch {} }
+    try {
+      run(`build — eas build --local (${platform}, QA_MODE)`, 'eas', [
+        'build', '--platform', platform, '--profile', 'preview', '--local',
+        '--non-interactive', '--output', outPath,
+      ], { env: {
+        EXPO_PUBLIC_QA_MODE: '1',
+        EAS_LOCAL_BUILD_WORKINGDIR: workingdir,
+        GRADLE_OPTS: `-Xmx${concurrency().gradleJvmMaxMB}m -XX:MaxMetaspaceSize=1g`,
+      } });
+    } finally {
+      // Still inside the heavy lock, so no other build owns a daemon right now.
+      // On the low-RAM mini the daemon this build left behind (pass or fail)
+      // would otherwise starve the next emulator boot (~5 GB on 2026-09-08).
+      if (platform === 'android' && !dry && concurrency().stopGradleAfterBuild) {
+        const k = spawnSync('pkill', ['-f', 'GradleDaemon'], { encoding: 'utf8', timeout: 30000 });
+        console.log(k.status === 0
+          ? '› build — stopped the leftover Gradle daemon (low-RAM machine)'
+          : '› build — no leftover Gradle daemon to stop');
+      }
+    }
   });
   if (!dry) fs.writeFileSync(hashPath, hash + '\n');
   return outPath;
@@ -440,14 +470,22 @@ function androidPrepare(artifact) {
     `adb ${dev.join(' ')} shell cmd statusbar collapse; ` +
     `adb ${dev.join(' ')} shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS`],
     { allowFail: true });
-  // Demo-mode status bar (clean 9:41-style bar). Best-effort; ignore failures.
+  // Axes FIRST, demo mode after. Changing night mode or font_scale restarts
+  // SystemUI's config, which silently drops demo mode — so with the old order
+  // every large-text / dark cell captured the live clock and notification icons
+  // (found 2026-11-22 on the grocery-list + packing-list store sets). The short
+  // settle lets SystemUI come back before the demo broadcasts land.
+  applyAndroidAxes(dev.join(' '));
+  // Demo-mode status bar (clean 9:41-style bar, no notification icons).
+  // Best-effort; ignore failures.
   run('device — status bar demo mode', 'bash', ['-lc',
+    `sleep 2; ` +
     `adb ${dev.join(' ')} shell settings put global sysui_demo_allowed 1; ` +
     `adb ${dev.join(' ')} shell am broadcast -a com.android.systemui.demo -e command enter; ` +
     `adb ${dev.join(' ')} shell am broadcast -a com.android.systemui.demo -e command clock -e hhmm 0941; ` +
+    `adb ${dev.join(' ')} shell am broadcast -a com.android.systemui.demo -e command notifications -e visible false; ` +
     `adb ${dev.join(' ')} shell am broadcast -a com.android.systemui.demo -e command battery -e level 100 -e plugged false`],
     { allowFail: true });
-  applyAndroidAxes(dev.join(' '));
   // NOTE: the Pixel-tablet system taskbar can't be hidden via adb and overlaps a
   // corner FAB. capture.mjs runs the recomposite (scripts/qa/recomposite-tablet.mjs)
   // after framing for tablet stores — see runbooks/device-quality-net.md § Tablet dock.

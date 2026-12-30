@@ -6,13 +6,23 @@
 import React, { useCallback } from 'react';
 import type { LayoutChangeEvent, StyleProp, ViewStyle } from 'react-native';
 import { useAnimatedScrollHandler } from 'react-native-reanimated';
-import type { PanGesture } from 'react-native-gesture-handler';
+import { Gesture } from 'react-native-gesture-handler';
 import ReorderableList, {
   reorderItems,
   useReorderableDrag,
 } from 'react-native-reorderable-list';
 
 type ScrollHandler = ReturnType<typeof useAnimatedScrollHandler>;
+
+// Typed from the builder itself: gesture-handler 3 gave the `PanGesture` name
+// to its new hook API, and the builder's pan is what this list takes.
+type PanGesture = ReturnType<typeof Gesture.Pan>;
+
+// react-native-reorderable-list 0.18 still declares `panGesture` with the
+// `PanGesture` name, which under gesture-handler 3 is the hook API's type. At
+// runtime the list builds on the pan it is given (`panGesture || Gesture.Pan()`),
+// so this bridges the library's stale declaration and nothing else.
+type ListPanGesture = React.ComponentProps<typeof ReorderableList>['panGesture'];
 
 export type SortableRenderItemInfo<T> = {
   item: T;
@@ -32,6 +42,12 @@ export type SortableListProps<T> = {
   contentContainerStyle?: StyleProp<ViewStyle>;
   ListHeaderComponent?: React.ReactElement | null;
   ListFooterComponent?: React.ReactElement | null;
+  /** Style for the list's own footer cell. A FlatList wraps the footer in a
+   *  cell only as tall as the footer, so a `marginTop: 'auto'` inside it has
+   *  nothing to push against; pass `{ flexGrow: 1, justifyContent: 'flex-end' }`
+   *  (with `flexGrow: 1` on contentContainerStyle) to pin the footer to the
+   *  bottom of a short list. */
+  ListFooterComponentStyle?: StyleProp<ViewStyle>;
   ListEmptyComponent?: React.ReactElement | null;
   moveUpLabel?: string;
   moveDownLabel?: string;
@@ -62,6 +78,7 @@ export function SortableList<T>({
   contentContainerStyle,
   ListHeaderComponent,
   ListFooterComponent,
+  ListFooterComponentStyle,
   ListEmptyComponent,
   moveUpLabel = 'Move up',
   moveDownLabel = 'Move down',
@@ -111,13 +128,14 @@ export function SortableList<T>({
       contentContainerStyle={contentContainerStyle}
       ListHeaderComponent={ListHeaderComponent ?? undefined}
       ListFooterComponent={ListFooterComponent ?? undefined}
+      ListFooterComponentStyle={ListFooterComponentStyle}
       ListEmptyComponent={ListEmptyComponent ?? undefined}
       onScroll={onScroll}
       alwaysBounceVertical={alwaysBounceVertical}
       overScrollMode={alwaysBounceVertical ? 'never' : 'auto'}
       onLayout={onScrollViewLayout}
       onContentSizeChange={onContentSizeChange}
-      panGesture={panGesture}
+      panGesture={panGesture as unknown as ListPanGesture}
     />
   );
 }

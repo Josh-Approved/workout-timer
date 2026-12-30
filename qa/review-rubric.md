@@ -27,7 +27,10 @@ basics, judged here from the affordances a still actually shows.
 5. **Dark-mode contrast** — in `*-dark-*` cells, text or icons that wash out
    against the background; hairlines that vanish; an element stuck in light theme.
 6. **Large-font layout** — in `*-f1.3-*` cells, broken wrapping, overlapping rows,
-   a button whose label overflows its box.
+   a button whose label overflows its box. A word split across two lines
+   ("Swimsui/t") is always a finding: a row carrying a name plus trailing controls
+   (stepper, pill) must give the name its own line at large text (packing-list
+   trip items, 2026-11).
 7. **Edge crowding** — text or an icon touching, or nearly touching, the inner
    edge of its card, sheet, row or button: a label flush against a card's left
    border, a chevron against its right one, a button label with no side room.
@@ -54,10 +57,22 @@ basics, judged here from the affordances a still actually shows.
     platform's established metaphors (a media-player back = previous item /
     restart-then-previous, not "exit"). Flag a control whose icon promises one thing
     and is captioned/placed as another.
+13. **Saved things are editable** — every saved entry in a list (a log, a date, a
+    note, an idea) reads as a row you can open: a chevron or an obvious edit. Flag a
+    list where entries are plain text, or where the only control is a faint ✕.
+14. **Choices don't stop at presets** — a set of preset chips for how often, how
+    early or how long ends in "Custom". Flag one that doesn't.
+15. **No directions to somewhere else** — copy that says "you can change this in
+    Settings" should be a control that changes it right there. Flag the sentence.
+16. **Button words fit every case** — a logging button names what happened, not who
+    started it ("We touched base", not "I reached out"), and an opening button names
+    what opens ("Plan a conversation", not "Start a conversation", when nothing is
+    sent).
 
-*Checks 8–12 also have non-visual dimensions a still can't show — whether an import
+*Checks 8–16 also have non-visual dimensions a still can't show — whether an import
 actually ends in a visible outcome, whether back discards a draft rather than saving
-a blank, whether a value entry round-trips. Those ride the pre-ship review and the
+a blank, whether a value entry round-trips, whether a text field accepts spaces,
+whether the keyboard goes away after a save, whether back goes one step. Those ride the pre-ship review and the
 on-device pass (canon § UX interaction baseline); here, flag only what the panel
 makes visible.*
 

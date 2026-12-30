@@ -31,6 +31,8 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 );
 jest.mock('@react-navigation/native', () => ({
   useFocusEffect: (cb: () => void) => require('react').useEffect(cb, [cb]),
+  // No navigator here, so a drill-down pane has no host gesture to manage.
+  NavigationContext: require('react').createContext(undefined),
 }));
 jest.mock('expo-speech', () => ({ speak: jest.fn(), stop: jest.fn() }));
 jest.mock('../../audio/AudioEngine', () => ({
@@ -86,6 +88,13 @@ jest.mock('react-native-gesture-handler', () => {
   return {
     GestureDetector: ({ children }: { children: React.ReactNode }) => <View>{children}</View>,
     GestureHandlerRootView: View,
+    // The drill-down pane builds a swipe-back pan; every builder call chains.
+    Gesture: {
+      Pan: () => {
+        const pan: unknown = new Proxy({}, { get: () => () => pan });
+        return pan;
+      },
+    },
   };
 });
 jest.mock('../../components/usePullRevealFooter', () => ({
@@ -176,7 +185,9 @@ jest.mock('expo-camera', () => ({
   useCameraPermissions: () => [{ granted: false, canAskAgain: true }, jest.fn()],
 }));
 
-import { auditScreen } from '../edgeInsetAudit';
+import { StyleSheet } from 'react-native';
+import { screen } from '@testing-library/react-native';
+import { auditScreen as auditInsets } from '../edgeInsetAudit';
 import SettingsScreen from '../../screens/SettingsScreen';
 import TimerListScreen from '../../screens/TimerListScreen';
 import TimerEditorScreen from '../../screens/TimerEditorScreen';
@@ -189,6 +200,33 @@ import ClassJoinScreen from '../../screens/ClassJoinScreen';
 import { ClassBetaSheet } from '../../components/ClassBetaSheet';
 import { ClassCodeSheet } from '../../components/ClassCodeSheet';
 import { TIP_PRODUCT_IDS } from '../../constants/tipProducts';
+
+/**
+ * One-line fields that set a lineHeight. iOS puts the glyphs at the bottom of
+ * that line box, so typed text sinks in its field, and at large text sizes it
+ * drops out of the middle entirely (found 2026-12-12 in the store screenshots).
+ * Left unset, the font's own leading centers it at every size.
+ */
+function sunkenFields(): string[] {
+  const out: string[] = [];
+  const walk = (n: unknown) => {
+    if (Array.isArray(n)) return n.forEach(walk);
+    if (!n || typeof n !== 'object') return;
+    const node = n as { type?: string; props?: Record<string, unknown>; children?: unknown };
+    if (node.type === 'TextInput' && !node.props?.multiline) {
+      const style = StyleSheet.flatten(node.props?.style as object) as { lineHeight?: number } | undefined;
+      if (style?.lineHeight != null) out.push(String(node.props?.accessibilityLabel ?? node.props?.placeholder));
+    }
+    walk(node.children);
+  };
+  walk(screen.toJSON());
+  return out;
+}
+const auditScreen: typeof auditInsets = async (ui, opts) => {
+  const findings = await auditInsets(ui, opts);
+  expect(sunkenFields()).toEqual([]);
+  return findings;
+};
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const navigation = {

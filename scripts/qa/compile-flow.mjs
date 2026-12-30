@@ -165,10 +165,17 @@ export function compileJourney(journey, selectors, appDir = '.', opts = {}) {
       // (assert failed on the unchanged screen) while iOS stayed green. A
       // journey tap always expects a visible effect, so retrying on an
       // unchanged hierarchy is safe and can't double-fire a landed tap.
+      //
+      // It is NOT safe when the tap landed but the next screen rendered
+      // slowly: the re-tap hits the same point on whatever the new screen has
+      // there (packing-list 2026-12-14: the retried Share tap hit the Share
+      // screen's Close button on Android tablets). Journeys opt out with
+      // `{ "tap": "@x", "retry": false }`, and should only do so when the next
+      // step is a `waitFor` on the destination.
       const sel = resolveSelector(step.tap, anchors, ctx);
       out.push('- tapOn:');
       out.push(`    ${sel.kind}: ${yq(sel.value)}`);
-      out.push('    retryTapIfNoChange: true');
+      if (step.retry !== false) out.push('    retryTapIfNoChange: true');
     } else if ('tapPoint' in step) {
       // For elements outside the a11y tree (e.g. RN <Modal> content on iOS) —
       // tap a percentage point. Use sparingly; prefer anchors.
@@ -205,6 +212,19 @@ export function compileJourney(journey, selectors, appDir = '.', opts = {}) {
     } else if ('wait' in step) {
       out.push('- waitForAnimationToEnd:');
       out.push(`    timeout: ${step.wait}`);
+    } else if ('hold' in step) {
+      // A TRUE pause of `hold` ms, for store preview videos, where the viewer has
+      // to see the screen. `wait` is waitForAnimationToEnd, which returns the
+      // moment the screen is still, so on a static screen it holds ~0 s (Grocery
+      // List's first App Preview came out with a 1 s hero, 2026-12-06). Maestro
+      // has no sleep command: wait for a sentinel that never appears and mark it
+      // optional, so the full timeout elapses and the flow carries on (Maestro
+      // logs it as WARNED, not failed). Never use it in a test flow: a test
+      // should wait on an outcome, not a clock.
+      out.push('- extendedWaitUntil:');
+      out.push('    visible: { text: "__ja_hold_never_matches__" }');
+      out.push(`    timeout: ${Number(step.hold)}`);
+      out.push('    optional: true');
     } else if ('background' in step) {
       // Resilience probe (canon § Resilience): send the app to the background.
       // Pair with a `relaunch` step + an `assert` to prove mid-task state
