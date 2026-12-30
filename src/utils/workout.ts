@@ -50,7 +50,8 @@ function buildIntervalSteps(timer: TimerConfig): PhaseStep[] {
 
       const isLastSet = set === timer.sets;
       const isLastCycle = cycle === timer.cycles;
-      if (timer.rest > 0 && !(isLastSet && isLastCycle)) {
+      const hasRecoveryAfter = isLastSet && !isLastCycle && timer.recovery > 0;
+      if (timer.rest > 0 && !(isLastSet && isLastCycle) && !hasRecoveryAfter) {
         steps.push({
           phase: 'rest',
           duration: timer.rest,
